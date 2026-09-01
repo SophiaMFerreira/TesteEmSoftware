@@ -2,35 +2,44 @@ package ComplexidadeIMC;
 
 public class Pessoa {
     private String sexo;
-    private float peso;
-    private float altura;
+    private double peso;
+    private double altura;
 
     public String getSexo() {
         return this.sexo;
     }
-    public void setSexo(string sexo) {
+    public void setSexo(String sexo) {
+        if(!"Feminino".equals(sexo) && !"Masculino".equals(sexo)){
+            throw new IllegalArgumentException("Sexo desconhecido");
+        }
         this.sexo = sexo;
     }
 
-    public float getAltura() {
+    public double getAltura() {
         return this.altura;
     }
-    public void setAltura(float altura) {
+    public void setAltura(double altura) {
+        if(altura <= 0){
+            throw new IllegalArgumentException("Altura deve ser maior que 0");
+        }
         this.altura = altura;
     }
 
-    public float getPeso() {
+    public double getPeso() {
         return this.peso;
     }
-    public void setPeso(float peso) {
+    public void setPeso(double peso) {
+        if(peso <= 0){
+            throw new IllegalArgumentException("Peso deve ser maior que 0");
+        }
         this.peso = peso;
     }
 
     public String calcularImc(){
         String situacaoImc = "";                                //1
-        float imc = this.peso / (Math.pow(altura, 2));          //1
+        double imc = this.peso / Math.pow(this.altura, 2);      //1
 
-        if(this.sexo == "Feminino"){                            //2
+        if("Feminino".equals(this.sexo)){                            //2
             if(imc < 19.1){                                     //3
                 situacaoImc = "abaixo do peso";                 //6
             } else if(imc < 25.8){                              //7
