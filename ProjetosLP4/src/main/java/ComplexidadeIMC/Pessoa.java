@@ -1,6 +1,6 @@
 package ComplexidadeIMC;
 
-public class Pessoa {
+public class Pessoa implements ImcMock {
     private String sexo;
     private double peso;
     private double altura;

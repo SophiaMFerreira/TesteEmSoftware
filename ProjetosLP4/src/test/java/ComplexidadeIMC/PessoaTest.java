@@ -1,6 +1,8 @@
 package ComplexidadeIMC;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.easymock.EasyMock.*;
+import org.easymock.*;
 
 class PessoaTest {
 
@@ -162,5 +164,51 @@ class PessoaTest {
         pessoa.setAltura(1);
 
         assertEquals("obeso", pessoa.calcularImc());
+    }
+
+    //--------------------------------------------
+
+    @org.junit.jupiter.api.Test
+    public void deveCalcularImcAbaixoPesoMock() {
+        ImcMock imcMock = createMock(ImcMock.class);
+        expect(imcMock.calcularImc()).andReturn("abaixo do peso");
+        replay(imcMock);
+
+        assertEquals("abaixo do peso", imcMock.calcularImc());
+    }
+
+    @org.junit.jupiter.api.Test
+    public void deveCalcularImcPesoNormalMock() {
+        ImcMock imcMock = createMock(ImcMock.class);
+        expect(imcMock.calcularImc()).andReturn("no peso normal");
+        replay(imcMock);
+
+        assertEquals("no peso normal", imcMock.calcularImc());
+    }
+
+    @org.junit.jupiter.api.Test
+    public void deveCalcularImcMarginalmenteAcimaPesoMock() {
+        ImcMock imcMock = createMock(ImcMock.class);
+        expect(imcMock.calcularImc()).andReturn("marginalmente acima do peso");
+        replay(imcMock);
+        assertEquals("marginalmente acima do peso", imcMock.calcularImc());
+    }
+
+    @org.junit.jupiter.api.Test
+    public void deveCalcularImcAcimaPesoMock() {
+        ImcMock imcMock = createMock(ImcMock.class);
+        expect(imcMock.calcularImc()).andReturn("acima do peso ideal");
+        replay(imcMock);
+
+        assertEquals("acima do peso ideal", imcMock.calcularImc());
+    }
+
+    @org.junit.jupiter.api.Test
+    public void deveCalcularImcObesoMock() {
+        ImcMock imcMock = createMock(ImcMock.class);
+        expect(imcMock.calcularImc()).andReturn("obeso");
+        replay(imcMock);
+
+        assertEquals("obeso", imcMock.calcularImc());
     }
 }
